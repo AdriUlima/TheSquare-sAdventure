@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using Random = System.Random;
+using static Adri888.Adri888Core;
 
 public class ExperimentManager : MonoBehaviour, IUpdatable
 {
@@ -39,7 +40,7 @@ public class ExperimentManager : MonoBehaviour, IUpdatable
         static void EndExperiment()
         {
             Debug.Log("Experiment ended");
-            Core.QuitGame();
+            core.QuitGame();
         }
     }
     private bool IsActive() => DateTime.UtcNow < EndDate;
@@ -116,7 +117,7 @@ public class ExperimentManager : MonoBehaviour, IUpdatable
         FireSession = new(FirebaseManager.Uid);
         CurrentIndex = 0;
         n = -1;
-        Core.NextScene();
+        core.NextScene();
     }
 
     public LevelData GetCurrentLevelData() => SessionLevels[CurrentIndex];
@@ -132,8 +133,8 @@ public class ExperimentManager : MonoBehaviour, IUpdatable
     public void MoveNext()
     {
         CurrentIndex++;
-        if (CurrentIndex < SessionLevels.Count) Core.PreviousScene();
-        else Core.NextScene();
+        if (CurrentIndex < SessionLevels.Count) core.PreviousScene();
+        else core.NextScene();
     }
 
     public void CompleteExperiment() => FirebaseManager.UploadParticipantAsync(participant, FireSession);
@@ -141,7 +142,7 @@ public class ExperimentManager : MonoBehaviour, IUpdatable
     public async void QuitExperiment()
     {
         await FirebaseManager.ParticipantUploaded;
-        Core.QuitGame();
+        core.QuitGame();
     }
 
     private int n;

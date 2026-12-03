@@ -25,9 +25,16 @@ MonoBehaviour:
   - name: nombre
     variable:
       rid: 8417189920974307427
+  - name: juego
+    variable:
+      rid: 2656185405398581456
   references:
     version: 2
     RefIds:
+    - rid: 2656185405398581456
+      type: {class: StringGlobalVariable, ns: UnityEngine.Localization.SmartFormat.GlobalVariables, asm: Unity.Localization}
+      data:
+        m_Value: The Square's Adventure
     - rid: 8417189920974307423
       type: {class: LocalizedString, ns: UnityEngine.Localization, asm: Unity.Localization}
       data:

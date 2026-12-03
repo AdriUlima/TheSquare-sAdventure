@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
-using static BehaviourPlus;
+using static Adri888.Adri888Core;
 
 public class GameManager : MonoBehaviour_UU, IUpdatable
 {
     private int rojosN, rojosRem;
     public event Action<Vector2Int> MoveRojo;
+    public event Action UndoRojo;
     public Cuadrado[] cuadrados;
     public Tilemap tilemap;
 
@@ -39,7 +40,15 @@ public class GameManager : MonoBehaviour_UU, IUpdatable
 
     public void OnUpdate()
     {
-        if (rojosRem == 0 && inputHandler.MoveDir != Vector2.zero)
+        if (inputHandler.SkipButton)
+        {
+            core.Win();
+        }
+        else if (rojosRem == 0 && inputHandler.UndoButton)
+        {
+            UndoRojo();
+        }
+        else if (rojosRem == 0 && inputHandler.MoveDir != Vector2.zero)
         {
             rojosRem = rojosN;
             MoveRojo(inputHandler.MoveDir);

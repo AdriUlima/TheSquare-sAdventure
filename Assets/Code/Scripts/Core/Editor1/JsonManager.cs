@@ -7,6 +7,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System.IO;
 using NaughtyAttributes;
+using static Adri888.Adri888Core;
 //using System.Threading.Tasks;
 /*
 public class JsonLevelPopup : EditorWindow
@@ -128,7 +129,7 @@ public class JsonManager : MonoBehaviour
 #else
         string loadPath = "ToggleValue";
 #endif
-        Core.Validate(ContinueLoad,
+        core.Validate(ContinueLoad,
             (() => string.IsNullOrEmpty(loadPath), "Cancelado.", Debug.Log),
             (() => !File.Exists(loadPath), $"No se encontró el archivo: {loadPath}", Debug.LogWarning)
         );

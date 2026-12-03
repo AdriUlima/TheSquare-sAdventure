@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Bootstrap.unity
+    guid: d087735e13476374a8132e627313ed5b
+  - enabled: 1
+    path: Assets/Scenes/Consentimiento.unity
+    guid: fac0ac0569358ca49a7cb4dcad35c685
+  - enabled: 1
     path: Assets/Scenes/Core.unity
     guid: 4578bcfd6f304aa4ca5c2003abd2f40a
   - enabled: 1
@@ -35,9 +41,6 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/LevelEditor.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
-  - enabled: 0
-    path: Assets/Scenes/Levels/H1.unity
-    guid: 016e65c6c42c9c74caba1c7f37ec4f36
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: f18a9517adac54f419874f3cca8f3dab, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

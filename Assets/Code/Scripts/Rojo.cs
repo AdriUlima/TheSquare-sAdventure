@@ -1,10 +1,12 @@
 ﻿using DG.Tweening;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Tilemaps;
-using static BehaviourPlus;
+using static Adri888.Adri888Core;
 using static Cuadrado;
 
 public class Rojo : MonoBehaviour_UU, IUpdatable
@@ -15,15 +17,21 @@ public class Rojo : MonoBehaviour_UU, IUpdatable
     private float remainingDistance;
     private Vector2Int stopPos;
     private TileBase stopTile;
+    private readonly Stack<Vector2Int> historial = new();
 
     #region OLD
     private int contactoMorado; //OnExit ocurre antes que OnEnter
     #endregion
-    void OnDestroy() => gameManager.MoveRojo -= Move;
+    void OnDestroy()
+    {
+        gameManager.MoveRojo -= Move;
+        gameManager.UndoRojo -= Undo;
+    }
 
     void Start()
     {
         gameManager.MoveRojo += Move;
+        gameManager.UndoRojo += Undo;
         gameManager.RegisterRojo();
         stopPos = (Vector2Int)gameManager.tilemap.WorldToCell(transform.position);
         gameManager.tilemap.SetTile(PlayerTile.StartPos, null); //todo
@@ -44,6 +52,7 @@ public class Rojo : MonoBehaviour_UU, IUpdatable
 
     private void CalculateMovement()
     {
+        historial.Push(stopPos);
         Vector2Int pos = stopPos;
         while (true)
         {
@@ -101,11 +110,11 @@ public class Rojo : MonoBehaviour_UU, IUpdatable
                 else Move(Vector2Int.up);
                 break;
             case Accion.Morir:
-                Core.ReloadScene();
+                core.ReloadScene();
                 return;
             case Accion.Finalizar:
                 enabled = false;
-                Core.Win();
+                core.Win();
                 return;
         }
         if (c.finUsos is not FinUsos.Null)
@@ -120,6 +129,15 @@ public class Rojo : MonoBehaviour_UU, IUpdatable
                         break;
                 }
             }
+        }
+    }
+
+    public void Undo()
+    {
+        if (historial.TryPop(out Vector2Int pos))
+        {
+            stopPos = pos;
+            transform.position = gameManager.tilemap.GetCellCenterWorld((Vector3Int)stopPos);
         }
     }
 
@@ -201,7 +219,7 @@ public class Rojo : MonoBehaviour_UU, IUpdatable
 
     void OnBecameInvisible()
     {
-        if (!Core.isLoading) Core.ReloadScene();
+        if (!core.isLoading) core.ReloadScene();
     }
 
 }

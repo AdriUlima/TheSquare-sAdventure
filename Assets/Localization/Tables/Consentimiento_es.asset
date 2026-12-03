@@ -89,6 +89,22 @@ MonoBehaviour:
     m_Localized: Comenzar!!!
     m_Metadata:
       m_Items: []
+  - m_Id: 9432727789633536
+    m_Localized: Experimento "{global.juego}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9433733642452992
+    m_Localized: "Primero que nada muchas gracias por tu colaboraci\xF3n ^^"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9433791356076032
+    m_Localized: "(PD: El juego solo arrancar\xE1 si el experimento est\xE1 activo. En caso no arranque, considera el experimento finalizado)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9433826521120768
+    m_Localized: "Despu\xE9s de completar el experimento, \xBFtienes alg\xFAn comentario adicional?"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -109,11 +109,23 @@ public class InputHandler : MonoBehaviour
     {
         if (c.performed) MoveDir = Vector2Int.down;
     }
+
+    public bool UndoButton { get; private set; }
+    public void GetUndo(InputAction.CallbackContext c)
+    {
+        if (c.performed) UndoButton = true;
+    }
+
+    public bool SkipButton { get; private set; }
+    public void GetSkip(InputAction.CallbackContext c)
+    {
+        if (c.performed) SkipButton = true;
+    }
     #endregion
 
     void LateUpdate()
     {
-        DiscardTile = false;
+        DiscardTile = UndoButton = SkipButton = false;
         MoveDir = Vector2Int.zero;
     }
 }

@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Linq;
 using TMPro;
+using static Adri888.Adri888Core;
 
 public class ParticipantData : MonoBehaviour
 {
@@ -25,6 +26,6 @@ public class ParticipantData : MonoBehaviour
     {
         if (dropdowns.Any(d => d.value == 0) || !toggle.isOn) return;
         ExperimentManager.Instance.SetParticipant(dropdowns.Select(d => d.value).ToArray());
-        Core.NextScene();
+        core.NextScene();
     }
 }
