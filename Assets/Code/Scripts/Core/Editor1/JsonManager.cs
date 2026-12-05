@@ -129,7 +129,7 @@ public class JsonManager : MonoBehaviour
 #else
         string loadPath = "ToggleValue";
 #endif
-        core.Validate(ContinueLoad,
+        ((Core)core).Validate(ContinueLoad,
             (() => string.IsNullOrEmpty(loadPath), "Cancelado.", Debug.Log),
             (() => !File.Exists(loadPath), $"No se encontró el archivo: {loadPath}", Debug.LogWarning)
         );

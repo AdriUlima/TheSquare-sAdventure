@@ -700,7 +700,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!20 &699928988
 Camera:
   m_ObjectHideFlags: 0
@@ -1209,7 +1209,7 @@ Canvas:
   m_GameObject: {fileID: 1156688478}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 1
+  m_RenderMode: 0
   m_Camera: {fileID: 699928988}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
@@ -2105,7 +2105,7 @@ PrefabInstance:
       objectReference: {fileID: -2523297632307835879, guid: 61522514590270a41a7bb1fd3b9ed84a, type: 3}
     - target: {fileID: 5227006900292136950, guid: 063866dbfaa1c2a4499091eccf728f0c, type: 3}
       propertyPath: m_Cameras.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5227006900292136950, guid: 063866dbfaa1c2a4499091eccf728f0c, type: 3}
       propertyPath: 'm_Cameras.Array.data[0]'

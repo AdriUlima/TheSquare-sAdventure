@@ -9,7 +9,7 @@ public enum ScenesEnum : int
     PXI
 }
 
-public sealed class Core : CoreCore<ScenesEnum>
+public sealed class Core : Core8<ScenesEnum>
 {
     //[OdinSerialize, RequiredChild] private readonly GameObject gameplayOnly;
     //public static void SetSelectedGO(GameObject go) => EventSystem.current.SetSelectedGameObject(go);

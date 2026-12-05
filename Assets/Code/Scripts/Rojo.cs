@@ -2,9 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.Tilemaps;
 using static Adri888.Adri888Core;
 using static Cuadrado;
@@ -18,23 +16,24 @@ public class Rojo : MonoBehaviour_UU, IUpdatable
     private Vector2Int stopPos;
     private TileBase stopTile;
     private readonly Stack<Vector2Int> historial = new();
+    private GameManager gameM => (GameManager)gameManager;
 
     #region OLD
     private int contactoMorado; //OnExit ocurre antes que OnEnter
     #endregion
     void OnDestroy()
     {
-        gameManager.MoveRojo -= Move;
-        gameManager.UndoRojo -= Undo;
+        gameM.MoveRojo -= Move;
+        gameM.UndoRojo -= Undo;
     }
 
     void Start()
     {
-        gameManager.MoveRojo += Move;
-        gameManager.UndoRojo += Undo;
-        gameManager.RegisterRojo();
-        stopPos = (Vector2Int)gameManager.tilemap.WorldToCell(transform.position);
-        gameManager.tilemap.SetTile(PlayerTile.StartPos, null); //todo
+        gameM.MoveRojo += Move;
+        gameM.UndoRojo += Undo;
+        gameM.RegisterRojo();
+        stopPos = (Vector2Int)gameM.tilemap.WorldToCell(transform.position);
+        gameM.tilemap.SetTile(PlayerTile.StartPos, null); //todo
         ExperimentManager.Instance.UnpauseSession();
     }
 
@@ -45,7 +44,7 @@ public class Rojo : MonoBehaviour_UU, IUpdatable
         if (stopTile == null) remainingDistance = int.MaxValue;
         else
         {
-            targetPos = gameManager.tilemap.GetCellCenterWorld((Vector3Int)stopPos);
+            targetPos = gameM.tilemap.GetCellCenterWorld((Vector3Int)stopPos);
             remainingDistance = Vector3.Distance(transform.position, targetPos);
         }
     }
@@ -57,12 +56,12 @@ public class Rojo : MonoBehaviour_UU, IUpdatable
         while (true)
         {
             Vector2Int next = pos + moveDir;
-            if (!gameManager.tilemap.cellBounds.Contains((Vector3Int)next))
+            if (!gameM.tilemap.cellBounds.Contains((Vector3Int)next))
             {
                 stopTile = null;
                 return;
             }
-            TileBase tile = gameManager.tilemap.GetTile((Vector3Int)next);
+            TileBase tile = gameM.tilemap.GetTile((Vector3Int)next);
             if (tile != null && tile is not PlayerTile)
             {
                 stopTile = tile;
@@ -95,7 +94,7 @@ public class Rojo : MonoBehaviour_UU, IUpdatable
         //Tilemap tilemap = collision.gameObject.GetComponent<Tilemap>();
         //Vector3Int pos = tilemap.WorldToCell(collision.contacts[0].point + (Vector2)dir * 0.05f);
         //TileBase tile = tilemap.GetTile(pos);
-        Cuadrado c = gameManager.cuadrados.First(c => c.tile == stopTile);
+        Cuadrado c = gameM.cuadrados.First(c => c.tile == stopTile);
         switch (c.accion)
         {
             case Accion.Detener:
@@ -114,7 +113,7 @@ public class Rojo : MonoBehaviour_UU, IUpdatable
                 return;
             case Accion.Finalizar:
                 enabled = false;
-                core.Win();
+                ((Core)core).Win();
                 return;
         }
         if (c.finUsos is not FinUsos.Null)
@@ -125,7 +124,7 @@ public class Rojo : MonoBehaviour_UU, IUpdatable
                 switch (c.finUsos)
                 {
                     case FinUsos.Desaparecer:
-                        gameManager.tilemap.SetTile((Vector3Int)stopPos, null);
+                        gameM.tilemap.SetTile((Vector3Int)stopPos, null);
                         break;
                 }
             }
@@ -137,7 +136,7 @@ public class Rojo : MonoBehaviour_UU, IUpdatable
         if (historial.TryPop(out Vector2Int pos))
         {
             stopPos = pos;
-            transform.position = gameManager.tilemap.GetCellCenterWorld((Vector3Int)stopPos);
+            transform.position = gameM.tilemap.GetCellCenterWorld((Vector3Int)stopPos);
         }
     }
 
@@ -152,7 +151,7 @@ public class Rojo : MonoBehaviour_UU, IUpdatable
                 break;
             case "Celeste Falso":
                 Destroy(collision.gameObject);
-                gameManager.CelesteFalsoCollected();
+                gameM.CelesteFalsoCollected();
                 break;
             case "Rosado":
                 StartCoroutine(JumpRosado());
@@ -180,7 +179,7 @@ public class Rojo : MonoBehaviour_UU, IUpdatable
     {
         contactoMorado = 4;
         yield return new WaitUntil(() => Vector2.Distance(transform.position, collision.transform.position) < 0.05f);
-        transform.position = gameManager.GetTeleportNewPos(collision.name);
+        transform.position = gameM.GetTeleportNewPos(collision.name);
     }
 
     private IEnumerator ContactoAmarillo(Collider2D collision)
@@ -193,7 +192,7 @@ public class Rojo : MonoBehaviour_UU, IUpdatable
     private IEnumerator ContactoVerdeInvertir(Collider2D collision)
     {
         yield return new WaitUntil(() => Vector2.Distance(transform.position, collision.transform.position) < 0.05f);
-        gameManager.InvertVerde();
+        gameM.InvertVerde();
     }
 
     void OnTriggerExit2D(Collider2D collision)
@@ -205,7 +204,7 @@ public class Rojo : MonoBehaviour_UU, IUpdatable
                 break;
             case "CreaNegro":
                 Destroy(collision.gameObject);
-                Instantiate(gameManager.prefabNegro, collision.transform.position, Quaternion.identity);
+                Instantiate(gameM.prefabNegro, collision.transform.position, Quaternion.identity);
                 break;
         }
     }
@@ -214,12 +213,12 @@ public class Rojo : MonoBehaviour_UU, IUpdatable
     private void Stop()
     {
         moveDir = Vector2Int.zero;
-        gameManager.RojoQuieto();
+        gameM.RojoQuieto();
     }
 
     void OnBecameInvisible()
     {
-        if (!core.isLoading) core.ReloadScene();
+        if (!((Core)core).isLoading) core.ReloadScene();
     }
 
 }

@@ -1,11 +1,11 @@
+using Adri888.Gameplay;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 using static Adri888.Adri888Core;
 
-public class GameManager : MonoBehaviour_UU, IUpdatable
+public class GameManager : GameManager8
 {
     private int rojosN, rojosRem;
     public event Action<Vector2Int> MoveRojo;
@@ -23,16 +23,13 @@ public class GameManager : MonoBehaviour_UU, IUpdatable
 
     void Awake()
     {
-        SceneManager.sceneLoaded += SceneLoaded;
-
         #region OLD
         //cFalsoFaltantes = GameObject.FindGameObjectsWithTag("CelesteFalso").Length;
         //if (cFalsoFaltantes > 0) GameObject.FindGameObjectWithTag("Celeste").SetActive(false);
         #endregion
     }
-    void OnDestroy() => SceneManager.sceneLoaded -= SceneLoaded;
 
-    private void SceneLoaded(Scene arg0, LoadSceneMode arg1)
+    protected override void GameplayLoaded()
     {
         rojosN = rojosRem = 0;
     }
@@ -40,18 +37,18 @@ public class GameManager : MonoBehaviour_UU, IUpdatable
 
     public void OnUpdate()
     {
-        if (inputHandler.SkipButton)
+        if (inputManager.GetButtonFrame(0)) //Skip
         {
-            core.Win();
+            ((Core)core).Win();
         }
-        else if (rojosRem == 0 && inputHandler.UndoButton)
+        else if (rojosRem == 0 && inputManager.GetButtonFrame(1)) //Undo
         {
             UndoRojo();
         }
-        else if (rojosRem == 0 && inputHandler.MoveDir != Vector2.zero)
+        else if (rojosRem == 0 && inputManager.GetVector2(0) != Vector2.zero) //MoveDir
         {
             rojosRem = rojosN;
-            MoveRojo(inputHandler.MoveDir);
+            MoveRojo(Vector2Int.RoundToInt(inputManager.GetVector2(0))); //MoveDir
         }
     }
     public void RojoQuieto() => rojosRem--;

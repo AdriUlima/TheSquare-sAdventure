@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@string/firebase_database_url,@string/gcm_defaultSenderId,@string/google_storage_bucket,@string/project_id,@string/google_api_key,@string/google_crash_reporting_api_key,@string/google_app_id">
+  <string name="firebase_database_url" translatable="false">https://TU-PROYECTO-default-rtdb.firebaseio.com</string>
+  <string name="gcm_defaultSenderId" translatable="false">1040748665925</string>
+  <string name="google_storage_bucket" translatable="false">experimento-tesis.firebasestorage.app</string>
+  <string name="project_id" translatable="false">experimento-tesis</string>
+  <string name="google_api_key" translatable="false">AIzaSyB9ihlt1wpXSN37Y8oqQWWqcS4cJAUFyoE</string>
+  <string name="google_crash_reporting_api_key" translatable="false">AIzaSyB9ihlt1wpXSN37Y8oqQWWqcS4cJAUFyoE</string>
+  <string name="google_app_id" translatable="false">1:1040748665925:android:39bb5003e3573cc9e6172c</string>
+</resources>
