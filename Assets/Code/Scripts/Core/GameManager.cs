@@ -21,17 +21,21 @@ public class GameManager : GameManager8
     public bool invertVerde { get; private set; }
     #endregion
 
-    void Awake()
+    /*void Awake()
     {
         #region OLD
         //cFalsoFaltantes = GameObject.FindGameObjectsWithTag("CelesteFalso").Length;
         //if (cFalsoFaltantes > 0) GameObject.FindGameObjectWithTag("Celeste").SetActive(false);
         #endregion
-    }
+    }*/
 
     protected override void GameplayLoaded()
     {
         rojosN = rojosRem = 0;
+        tilemap.ClearAllTiles();
+
+        levelController.StartLevel(0);
+        Debug.Log("ff");
     }
     public void RegisterRojo() => rojosN++;
 

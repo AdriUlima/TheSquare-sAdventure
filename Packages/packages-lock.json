@@ -7,7 +7,7 @@
       "dependencies": {
         "com.unity.test-framework": "1.6.0"
       },
-      "hash": "eb1f9eecbfd133cfbd0c822e508282a65238760c"
+      "hash": "e96c4fedcbb6211cf2eee03f21b83e542b817061"
     },
     "com.cysharp.unitask": {
       "version": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask",

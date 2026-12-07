@@ -1,56 +1,80 @@
-Shader "Unlit/GridShader"
+Shader "Adri888/GridShader"
 {
     Properties
     {
-        _TintColor ("Tint Color", Color) = (1,1,1,1)
+        _LineColor ("Line Color", Color) = (0.7, 0.7, 0.7, 1)
+        _CellSize ("Cell Size", Vector) = (1, 1, 0, 0)
+        _CellGap ("Cell Gap", Vector) = (0.1, 0.1, 0, 0)
+        _GridOffset ("Grid Offset", Vector) = (1, 1, 0, 0)
     }
 
     SubShader
     {
-        Tags { "RenderType"="Opaque" }
-        LOD 100
+        Tags
+        {
+            "RenderPipeline" = "UniversalPipeline"
+            "Queue" = "Transparent"
+            "RenderType" = "Transparent"
+        }
 
         Pass
         {
-            ZTest Always
             ZWrite Off
             Cull Off
+            Blend SrcAlpha OneMinusSrcAlpha
 
-            CGPROGRAM
-            #pragma vertex vert
-            #pragma fragment frag
-            #pragma multi_compile_fog
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment Frag
 
-            #include "UnityCG.cginc"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
-            struct appdata
+            struct Attributes
             {
-                float4 vertex : POSITION;
+                float4 positionOS : POSITION;
             };
 
-            struct v2f
+            struct Varyings
             {
-                UNITY_FOG_COORDS(0)
-                float4 vertex : SV_POSITION;
+                float4 positionHCS : SV_POSITION;
+                float2 positionWS : TEXCOORD0;
             };
 
-            fixed4 _TintColor;
+            CBUFFER_START(UnityPerMaterial)
+                float4 _LineColor;
+                float4 _CellSize;
+                float4 _CellGap;
+                float4 _GridOffset;
+            CBUFFER_END
 
-            v2f vert(appdata v)
+            Varyings Vert(Attributes input)
             {
-                v2f o;
-                o.vertex = UnityObjectToClipPos(v.vertex);
-                UNITY_TRANSFER_FOG(o, o.vertex);
-                return o;
+                Varyings output;
+                VertexPositionInputs positionInputs =
+                    GetVertexPositionInputs(input.positionOS.xyz);
+
+                output.positionHCS = positionInputs.positionCS;
+                output.positionWS = positionInputs.positionWS.xy;
+                return output;
             }
 
-            fixed4 frag(v2f i) : SV_Target
+            half4 Frag(Varyings input) : SV_Target
             {
-                fixed4 col = _TintColor;
-                UNITY_APPLY_FOG(i.fogCoord, col);
-                return col;
+                float2 cell = max(_CellSize.xy, float2(0.0001, 0.0001));
+                float2 gap = max(_CellGap.xy, float2(0.0, 0.0));
+                float2 period = cell + gap;
+
+                float2 p = input.positionWS - _GridOffset.xy;
+                float2 inCell = p - floor(p / period) * period;
+
+                // Dibuja en el gap de cada celda.
+                float lineX = step(cell.x, inCell.x);
+                float lineY = step(cell.y, inCell.y);
+                float lineMask = max(lineX, lineY);
+
+                return half4(_LineColor.rgb, _LineColor.a * lineMask);
             }
-            ENDCG
+            ENDHLSL
         }
     }
 }

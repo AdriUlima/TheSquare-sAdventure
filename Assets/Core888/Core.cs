@@ -4,8 +4,9 @@ using UnityEngine;
 
 public enum ScenesEnum : int
 {
-    Consentimiento,
-    Preguntas,
+    Consentimiento = 1,
+    Gameplay = 4,
+    MiniPXI = 6,
     PXI
 }
 
@@ -40,4 +41,8 @@ public sealed class Core : Core8<ScenesEnum>
         }
         onValidated();
     }
+
+    public override int GetLevelSelector() => (int)ScenesEnum.Consentimiento;
+
+    public override bool IsGameplay() => CurrentSceneIndex == (int)ScenesEnum.Gameplay;
 }
