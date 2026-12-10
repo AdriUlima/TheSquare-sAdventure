@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using static Adri888.Adri888Core;
 
-public class GameManager : GameManager8
+public class GameManager : GameManager8, IUpdatable
 {
     private int rojosN, rojosRem;
     public event Action<Vector2Int> MoveRojo;
@@ -34,8 +34,8 @@ public class GameManager : GameManager8
         rojosN = rojosRem = 0;
         tilemap.ClearAllTiles();
 
-        levelController.StartLevel(0);
-        Debug.Log("ff");
+        ((LevelController)levelController).StartNextLevel();
+        UpdateManager.RegisterUpdate(this);
     }
     public void RegisterRojo() => rojosN++;
 
@@ -83,4 +83,6 @@ public class GameManager : GameManager8
         UpdateVerde();
     }
     #endregion
+
+    public override bool IsGameplay() => core.CurrentSceneIndex is 4 or 5 or 6 or (int)ScenesEnum.Gameplay;
 }

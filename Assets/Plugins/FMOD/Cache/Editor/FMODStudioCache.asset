@@ -15,7 +15,7 @@ MonoBehaviour:
   Path: Assets/Audio/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639319320037218806
+  lastModified: 639322707998016080
   FileSizes:
   - Name: Desktop
     Value: 1578
@@ -37,7 +37,7 @@ MonoBehaviour:
   Path: Assets/Audio/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 639319320037259273
+  lastModified: 639322707998128044
   FileSizes:
   - Name: Desktop
     Value: 506
@@ -59,7 +59,7 @@ MonoBehaviour:
   Path: Assets/Audio/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639319320037218806
+  lastModified: 639322707998016080
   FileSizes:
   - Name: Desktop
     Value: 964
@@ -120,7 +120,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: -2203087789476307084}
   cacheVersion: 131861
-  cacheTime: 639319320037259273
+  cacheTime: 639322707998128044
   SerializableEventsDict:
   - key: event:/Game
     index: 0
@@ -139,7 +139,7 @@ MonoBehaviour:
   Path: Assets/Audio/Desktop/BGM.bank
   Name: BGM
   StudioPath: bank:/BGM
-  lastModified: 639314046715908077
+  lastModified: 639322707997955178
   FileSizes:
   - Name: Desktop
     Value: 1456384

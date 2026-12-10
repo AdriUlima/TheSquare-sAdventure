@@ -7,13 +7,13 @@ using UnityEngine.Tilemaps;
 using static Adri888.Adri888Core;
 using static Cuadrado;
 
-public class Rojo : MonoBehaviour_UU, IUpdatable
+public class Rojo : MonoBehaviour_UM, IUpdatable, ILateUpdatable
 {
     [SerializeField] private float speed = 5f;
     private Vector2Int moveDir;
     private Vector3 targetPos;
     private float remainingDistance;
-    private Vector2Int stopPos;
+    private Vector2Int startPos, stopPos;
     private TileBase stopTile;
     private readonly Stack<Vector2Int> historial = new();
     private GameManager gameM => (GameManager)gameManager;
@@ -32,7 +32,8 @@ public class Rojo : MonoBehaviour_UU, IUpdatable
         gameM.MoveRojo += Move;
         gameM.UndoRojo += Undo;
         gameM.RegisterRojo();
-        stopPos = (Vector2Int)gameM.tilemap.WorldToCell(transform.position);
+        startPos = (Vector2Int)gameM.tilemap.WorldToCell(transform.position);
+        stopPos = startPos;
         gameM.tilemap.SetTile(PlayerTile.StartPos, null); //todo
         ExperimentManager.Instance.UnpauseSession();
     }
@@ -109,7 +110,7 @@ public class Rojo : MonoBehaviour_UU, IUpdatable
                 else Move(Vector2Int.up);
                 break;
             case Accion.Morir:
-                core.ReloadScene();
+                ResetLevel();
                 return;
             case Accion.Finalizar:
                 enabled = false;
@@ -135,9 +136,14 @@ public class Rojo : MonoBehaviour_UU, IUpdatable
     {
         if (historial.TryPop(out Vector2Int pos))
         {
-            stopPos = pos;
-            transform.position = gameM.tilemap.GetCellCenterWorld((Vector3Int)stopPos);
+            UpdatePos(pos);
         }
+    }
+
+    private void UpdatePos(Vector2Int pos)
+    {
+        stopPos = pos;
+        transform.position = gameM.tilemap.GetCellCenterWorld((Vector3Int)stopPos);
     }
 
     #region OLD
@@ -216,11 +222,20 @@ public class Rojo : MonoBehaviour_UU, IUpdatable
         gameM.RojoQuieto();
     }
 
-    void OnBecameInvisible()
+    private void ResetLevel()
     {
-        if (!((Core)core).isLoading) core.ReloadScene();
+        //core.ReloadScene();
+        UpdatePos(startPos);
+        Stop();
     }
 
+    public void OnLateUpdate()
+    {
+        float offset = 0.1f;
+        Vector3 viewport = core.MainCamera.WorldToViewportPoint(transform.position);
+        bool outsideScreen = viewport.x < 0f -offset || viewport.x > 1f +offset || viewport.y < 0f -offset || viewport.y > 1f +offset;
+        if (outsideScreen) ResetLevel();
+    }
 }
 
 /* Sprites: Negro X, Azules direccionales

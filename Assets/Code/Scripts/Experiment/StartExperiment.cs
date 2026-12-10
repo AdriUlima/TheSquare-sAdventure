@@ -11,8 +11,8 @@ public class StartExperiment : MonoBehaviour
     {
         experimentManager = ExperimentManager.Instance;
         experimentManager.CreateSessionAsync();
-        FireConfig fireConfig = FirebaseManager.FireConfig;
-        totalNiveles.text = $"{fireConfig.humanLevels+fireConfig.proceduralLevels} niveles";
+        //FireConfig fireConfig = FirebaseManager.FireConfig;
+        totalNiveles.text = $"Total: 8 niveles";
     }
 
     public void OnStartExperiment()

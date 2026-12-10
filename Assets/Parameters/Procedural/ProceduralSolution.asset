@@ -16,7 +16,7 @@ MonoBehaviour:
     min: 2
     max: 50
     name: Moves
-    value: 10
+    value: 8
     extraV: 29
     extraB: 0
-  solution: 03010200030103010300y
+  solution: 0300020102000200y

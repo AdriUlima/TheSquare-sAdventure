@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 005d7932cd374e942bdad3f5509504a5, type: 3}
   m_Name: T2
   m_EditorClassIdentifier: Assembly-CSharp::LevelSO
-  json: {fileID: 4900000, guid: 78009e8bc813ec9449250bc9bfb8ec7e, type: 3}
+  Json: {fileID: 4900000, guid: 78009e8bc813ec9449250bc9bfb8ec7e, type: 3}

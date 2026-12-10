@@ -5,8 +5,8 @@ using UnityEngine;
 public enum ScenesEnum : int
 {
     Consentimiento = 1,
-    Gameplay = 4,
-    MiniPXI = 6,
+    Gameplay = 8,
+    MiniPXI = 9,
     PXI
 }
 
@@ -16,16 +16,15 @@ public sealed class Core : Core8<ScenesEnum>
     //public static void SetSelectedGO(GameObject go) => EventSystem.current.SetSelectedGameObject(go);
 
     //[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private void ResetStatics()
+    /*private void ResetStatics()
     {
         isLoading = false;
-    }
-    public bool isLoading { get; private set; }
+    }*/
 
     public void Win()
     {
         ExperimentManager.Instance.SubmitSessionLevel();
-        isLoading = true;
+        //isLoading = true;
         NextScene();
     }
 

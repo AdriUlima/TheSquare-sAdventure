@@ -16,13 +16,13 @@ MonoBehaviour:
     min: 3
     max: 50
     name: Width
-    value: 15
+    value: 8
     extraV: 36
     extraB: 0
   gridHeight:
     min: 3
     max: 50
     name: Height
-    value: 7
+    value: 6
     extraV: 39
     extraB: 0

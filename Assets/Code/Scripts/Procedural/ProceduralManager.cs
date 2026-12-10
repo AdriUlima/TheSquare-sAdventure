@@ -164,7 +164,7 @@ public class ProceduralManager : MonoBehaviour
                 if (steps[i].Invoke())
                 {
                     i++;
-                    Debug.Log($"Step {i} completed!\t Attempts: {j + 1}");
+                    //Debug.Log($"Step {i} completed!\t Attempts: {j + 1}");
                     goto ExecuteStep;
                 }
                 a++;
@@ -174,7 +174,7 @@ public class ProceduralManager : MonoBehaviour
                     return;
                 }
             }
-            Debug.Log($"Step {i+1} attempts reached. Retrying Step {i}");
+            //Debug.Log($"Step {i+1} attempts reached. Retrying Step {i}");
             i--;
             goto ExecuteStep;
         }
@@ -293,7 +293,7 @@ public class ProceduralManager : MonoBehaviour
 
     private void LogResults()
     {
-        string str = $"Level generated!\tTotal Attempts: {a}\nSolution: ";
+        string str = $"Level generated!\tSeed: {random.seed}\tTotal Attempts: {a}\nSolution: ";
         foreach (Movement m in solution) str += m + " ";
         Debug.Log(str);
         DrawTilemap();

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdd42a0b6b500674f9a65ec09d6b4376, type: 3}
+  m_Name: W_Group4
+  m_EditorClassIdentifier: Assembly-CSharp::WorldSO
+  levels:
+  - {fileID: 11400000, guid: babb4ff296694da4b8966633a3367ab2, type: 2}
+  - {fileID: 11400000, guid: 83cacaf758b498d438c3bf96f2c5515a, type: 2}
+  - {fileID: 11400000, guid: 0cb9e671c6d24fc439abf6da8d5a4f23, type: 2}
+  - {fileID: 11400000, guid: b465d4571a7ad704d9fc86c8c15d69d5, type: 2}
+  - {fileID: 11400000, guid: 8509e65ffc18f82469c15e5cc384dedb, type: 2}
+  - {fileID: 11400000, guid: 1a34fea51419d6b44a2ed7ce41f5aa1c, type: 2}
+  - {fileID: 11400000, guid: bfb60ebf8eb06f24a8b12371fd5add06, type: 2}
+  - {fileID: 11400000, guid: 776cef320554c064983648b71567e774, type: 2}

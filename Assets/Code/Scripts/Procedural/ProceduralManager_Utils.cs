@@ -156,11 +156,14 @@ public class RandomProcedural
 {
     public readonly RandomDistribution d;
     private readonly Random rng;
+    public readonly int seed;
 
     public RandomProcedural(RandomDistribution rd)
     {
         d = rd;
-        rng = d.useSeed ? new Random(d.seed) : new Random();
+        seed = d.useSeed? d.seed : Guid.NewGuid().GetHashCode();
+        rng = new Random(seed);
+        //Debug.Log($"Seed: {seed}");
     }
 
     public int Range(int min, int max) => rng.Next(min, max); //max excluyente

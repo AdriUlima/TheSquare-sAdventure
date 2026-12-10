@@ -119,11 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!19719996 &1775095250 stripped
-TilemapCollider2D:
-  m_CorrespondingSourceObject: {fileID: 140311455301494054, guid: eaed8a419f21d0345bf6967b87df0d2c, type: 3}
-  m_PrefabInstance: {fileID: 3136837944240434326}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3136837944240434326
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -172,22 +167,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6352962859183896360, guid: eaed8a419f21d0345bf6967b87df0d2c, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6851191338976722407, guid: eaed8a419f21d0345bf6967b87df0d2c, type: 3}
       propertyPath: m_Name
       value: Core888
       objectReference: {fileID: 0}
-    - target: {fileID: 8459947544893394705, guid: eaed8a419f21d0345bf6967b87df0d2c, type: 3}
-      propertyPath: m_ColliderPaths.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8459947544893394705, guid: eaed8a419f21d0345bf6967b87df0d2c, type: 3}
-      propertyPath: m_ColliderPaths.Array.data[0].m_Collider
-      value: 
-      objectReference: {fileID: 1775095250}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
