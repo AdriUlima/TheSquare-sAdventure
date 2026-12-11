@@ -1,15 +1,17 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Networking;
 using static Adri888.Adri888Core;
+using Random = UnityEngine.Random;
 //using UnityEngine.AddressableAssets;
 //using UnityEngine.ResourceManagement.AsyncOperations;
-using Random = System.Random;
 
 public class ExperimentManager : MonoBehaviour, IUpdatable
 {
@@ -34,32 +36,14 @@ public class ExperimentManager : MonoBehaviour, IUpdatable
 
     public async Task<long> SubmitConsent(ParticipantData participant, ConsentData consent)
     {
-        string url = API_URL + "rpc/submit_participant_consent";
-
         var payload = new SubmitParticipantConsent
         {
             p_participant = participant,
             p_consent = consent
         };
-
         string json = JsonUtility.ToJson(payload);
 
-        using UnityWebRequest request = new(url, "POST");
-
-        request.uploadHandler = new UploadHandlerRaw(
-            Encoding.UTF8.GetBytes(json)
-        );
-        request.downloadHandler = new DownloadHandlerBuffer();
-
-        request.SetRequestHeader("apikey", "TU_PUBLISHABLE_KEY");
-        request.SetRequestHeader("Authorization", "Bearer TU_PUBLISHABLE_KEY");
-        request.SetRequestHeader("Content-Type", "application/json");
-
-        await request.SendWebRequest();
-
-        if (request.result != UnityWebRequest.Result.Success)
-            throw new Exception(request.downloadHandler.text);
-
+        var request = await API_Post("rpc/submit_participant_consent", json);
         return long.Parse(request.downloadHandler.text, CultureInfo.InvariantCulture);
     }
 
@@ -70,6 +54,7 @@ public class ExperimentManager : MonoBehaviour, IUpdatable
     private async Task CreateSessionInternal()
     {
         //GetSequence
+        SequenceId = Random.Range(0, 5);
         levelController.SetSequence(SequenceId);
     }
 
@@ -98,35 +83,85 @@ public class ExperimentManager : MonoBehaviour, IUpdatable
 
     public async void CompleteExperiment()
     {
-        string url = API_URL + "rpc/register_session";
-
-        LevelResultsList data = new()
+        Wrapper<LevelResultsData> data = new()
         {
-            p_level_results = ResultsData
+            items = ResultsData
         };
-
         string json = JsonUtility.ToJson(data);
 
-        using UnityWebRequest request = new(url, "POST");
+        ExportCsv<LevelResultsData>(json);
+        //await API_Post("rpc/register_session", json);
+    }
+
+    public void ExportCsv<T>(string json)
+    {
+        Debug.Log(json);
+        Wrapper<T> wrapper = JsonUtility.FromJson<Wrapper<T>>(json);
+
+        List<T> data = wrapper.items;
+
+        if (data == null || data.Count == 0)
+        {
+            Debug.LogWarning("No hay datos para exportar.");
+            return;
+        }
+
+        FieldInfo[] fields = typeof(T).GetFields(
+            BindingFlags.Public | BindingFlags.Instance
+        );
+
+        StringBuilder csv = new();
+
+        // Encabezados
+        csv.AppendLine(string.Join(",",
+            Array.ConvertAll(fields, f => f.Name)
+        ));
+
+        // Filas
+        foreach (T item in data)
+        {
+            string[] values = Array.ConvertAll(fields, field =>
+            {
+                object value = field.GetValue(item);
+                string text = value?.ToString() ?? "";
+
+                return "\"" + text.Replace("\"", "\"\"") + "\"";
+            });
+
+            csv.AppendLine(string.Join(",", values));
+        }
+
+        string path = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
+            "resultados.csv"
+        );
+
+        File.WriteAllText(path, csv.ToString(), Encoding.UTF8);
+
+        Debug.Log("CSV exportado: " + path);
+    }
+
+    private async Task<UnityWebRequest> API_Post(string url, string json)
+    {
+        string key = "sb_publishable_WQhfafhvopbJAgnLTXJ3bQ_pR8N-LxS";
+
+        using UnityWebRequest request = new(API_URL + url, "POST");
 
         request.uploadHandler = new UploadHandlerRaw(
             Encoding.UTF8.GetBytes(json)
         );
         request.downloadHandler = new DownloadHandlerBuffer();
-        string key = "sb_publishable_WQhfafhvopbJAgnLTXJ3bQ_pR8N-LxS";
         request.SetRequestHeader("apikey", key);
         request.SetRequestHeader("Authorization", $"Bearer {key}");
         request.SetRequestHeader("Content-Type", "application/json");
 
         await request.SendWebRequest();
-
-        if (request.result != UnityWebRequest.Result.Success)
-        {
-            Debug.Log("HTTP: " + request.responseCode);
-            Debug.Log("Result: " + request.downloadHandler.text);
+        Debug.Log("HTTP: " + request.responseCode);
+        Debug.Log("Result: " + request.downloadHandler.text);
+        if (request.result != UnityWebRequest.Result.Success) 
             Debug.Log("Error: " + request.error);
-            Debug.LogError("Supabase error: " + request.downloadHandler.text);//throw new Exception(request.downloadHandler.text);
-        }
+        //throw new Exception(request.downloadHandler.text);
+        return request;
     }
 
     public async void QuitExperiment()
@@ -407,8 +442,14 @@ public class LevelResultsData
     }
 }
 
-[System.Serializable]
+/*[System.Serializable]
 public class LevelResultsList
 {
     public List<LevelResultsData> p_level_results;
+}*/
+
+[Serializable]
+public class Wrapper<T>
+{
+    public List<T> items;
 }
